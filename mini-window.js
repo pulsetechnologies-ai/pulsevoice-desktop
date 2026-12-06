@@ -42,7 +42,6 @@ function createMiniWindow({ icon, strings, onAction }) {
       },
     });
     mini.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
-    mini.setAlwaysOnTop(true, 'floating');
     mini.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
     mini.webContents.on('will-navigate', (e) => e.preventDefault());
     mini.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -65,6 +64,9 @@ function createMiniWindow({ icon, strings, onAction }) {
       const send = () => mini && mini.webContents.send('mini:state', state, strings());
       if (mini.webContents.isLoading()) mini.webContents.once('did-finish-load', send); else send();
       if (!mini.isVisible()) mini.showInactive();
+      // Every time, not once at creation: another program can take a window out of the always-on-top band, and nothing
+      // puts it back, so the call window would then open behind whatever is on screen until the app restarts.
+      mini.setAlwaysOnTop(true, 'floating');
     },
     update(state) {
       if (mini && mini.isVisible()) mini.webContents.send('mini:state', state, strings());
