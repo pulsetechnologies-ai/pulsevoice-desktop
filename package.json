@@ -15,9 +15,9 @@
     "test": "node --test \"test/*.test.js\""
   },
   "devDependencies": {
-    "electron": "^44.11.4",
+    "electron": "^44.12.2",
     "electron-builder": "^26.18.0",
-    "@anthropic-ai/sdk": "^1.14.0"
+    "@anthropic-ai/sdk": "^1.18.0"
   },
   "build": {
     "appId": "ai.pulsevoice.desktop",
