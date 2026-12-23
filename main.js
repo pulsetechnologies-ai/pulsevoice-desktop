@@ -29,6 +29,7 @@ const { createSettingsStore } = require('./settings-store');
 const { createMiniWindow } = require('./mini-window');
 const { createSharePicker } = require('./share-picker');
 const { audioOffered } = require('./share-sources');
+const { localIpv4s } = require('./local-ips');
 
 const APP_URL = process.env.PULSEVOICE_APP_URL || 'https://app.pulsevoice.pulsetechnologies.ai';
 const ICON = path.join(__dirname, 'build', 'icon.png');
@@ -136,6 +137,8 @@ function publicSettings() {
   };
 }
 ipcMain.handle('pv:get-settings', (event) => (trusted(event) ? publicSettings() : null));
+// Nomadic 911: the web app reports these on sign-in and network change. Addresses only; [] to an untrusted page.
+ipcMain.handle('pv:local-ips', (event) => (trusted(event) ? localIpv4s() : []));
 ipcMain.handle('pv:set-settings', (event, patch) => {
   if (!trusted(event)) return { ok: false, errors: { sender: 'untrusted' } };
   const result = applyPatch(settings, patch);
