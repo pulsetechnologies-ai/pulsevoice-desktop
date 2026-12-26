@@ -56,6 +56,10 @@ if (trusted) {
     // Shell-owned preferences (hotkeys, start at login, phone links, mini window). Resolves to the current values and,
     // for hotkeys, which actions the OS accepted.
     getSettings: () => ipcRenderer.invoke('pv:get-settings'),
+
+    // Nomadic 911: this computer's IPv4 addresses, so PulseVoice can tell which campus network it is on (a browser
+    // cannot read them). Addresses only. Optional for the web app: an older shell simply lacks it.
+    getLocalIps: () => ipcRenderer.invoke('pv:local-ips'),
     setSettings: (patch) => ipcRenderer.invoke('pv:set-settings', patch),
 
     // Hotkey / tray / mini-window / tel: link commands. Returns an unsubscribe function. Link and clipboard numbers

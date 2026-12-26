@@ -37,6 +37,7 @@
       "mini.js",
       "share-picker.js",
       "share-sources.js",
+      "local-ips.js",
       "share-picker-preload.js",
       "share-picker.html",
       "share-picker-page.js",
